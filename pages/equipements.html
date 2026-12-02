@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portail de gestion et supervision réseau">
+  <title>Équipements réseau | NetworkPortal</title>
+  <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="equipements" data-root="../">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Fil d’Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Accueil</a></li><li class="breadcrumb-item active" aria-current="page">Équipements</li></ol></nav>
+        <p class="section-kicker">Infrastructure matérielle</p>
+        <h1 class="display-5 fw-bold">Équipements réseau</h1>
+        <p class="lead col-lg-8">Découvrez les dispositifs essentiels qui assurent la connectivité, la sécurité, le stockage et la disponibilité du système d’information.</p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div><h2 class="h3 mb-1">Inventaire technique</h2><p class="text-body-secondary mb-0">12 équipements présentés avec leur rôle et leurs caractéristiques.</p></div>
+          <span class="badge rounded-pill text-bg-primary fs-6" id="equipmentCount">12 équipements</span>
+        </div>
+        <div class="row g-4" id="equipmentGrid" aria-live="polite">
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/ROUTEUR.jpg" class="card-img-top" alt="Illustration : Routeur">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Routage</span>
+                <h2 class="h4">Routeur</h2>
+                <p>Interconnecte plusieurs réseaux et choisit le meilleur chemin pour acheminer les paquets.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>4 interfaces Gigabit Ethernet</li><li>Routage statique et dynamique</li><li>NAT, QoS et VPN IPsec</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/switch.jpg" class="card-img-top" alt="Illustration : Commutateur">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Commutation</span>
+                <h2 class="h4">Commutateur (Switch)</h2>
+                <p>Connecte les postes, imprimantes, serveurs et points d'accès dans le réseau local.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>24 ports Gigabit</li><li>VLAN 802.1Q</li><li>Administration web et SSH</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/WIFI.jpg" class="card-img-top" alt="Illustration : Point d'accès Wi-Fi">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Sans fil</span>
+                <h2 class="h4">Point d'accès Wi-Fi</h2>
+                <p>Fournit une connectivité sans fil sécurisée aux ordinateurs et appareils mobiles.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Wi-Fi 6</li><li>Double bande 2,4/5 GHz</li><li>WPA2/WPA3</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/Firewalls are your first line of defense against cyber threats, acting as a digital shield to___.jpg" class="card-img-top" alt="Illustration : Pare-feu">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Sécurité</span>
+                <h2 class="h4">Pare-feu</h2>
+                <p>Contrôle les flux entrants et sortants selon des règles de sécurité définies.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Filtrage applicatif</li><li>VPN SSL/IPsec</li><li>Journalisation des événements</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+         
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-warning status-badge">Maintenance</span>
+              <img src="../images/WiFi That Works_ Local Signal Rescue!.jpg" class="card-img-top" alt="Illustration : Modem">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Accès Internet</span>
+                <h2 class="h4">Modem</h2>
+                <p>Adapte le signal du fournisseur d'accès pour établir la connexion Internet.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Interface WAN</li><li>Mode bridge ou routeur</li><li>Indicateurs de synchronisation</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+         
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/serveur.jpg" class="card-img-top" alt="Illustration : Serveur">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Serveurs</span>
+                <h2 class="h4">Serveur</h2>
+                <p>Héberge les applications, fichiers, bases de données et services d'authentification.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Processeurs redondants</li><li>Mémoire ECC</li><li>RAID et double alimentation</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/baie.jpg" class="card-img-top" alt="Illustration : Baie de brassage">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Infrastructure</span>
+                <h2 class="h4">Baie de brassage</h2>
+                <p>Armoire normalisée qui centralise les équipements et organise le câblage réseau.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Format 19 pouces</li><li>Panneaux de brassage</li><li>Gestion des câbles et ventilation</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/cable.jpg" class="card-img-top" alt="Illustration : Câble Ethernet">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Câblage</span>
+                <h2 class="h4">Câble Ethernet</h2>
+                <p>Support cuivre terminé par des connecteurs RJ45 pour les liaisons du réseau local.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Catégorie 6</li><li>Débit jusqu'à 1/10 Gbit/s</li><li>Longueur recommandée ≤ 100 m</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+         
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/fibreoptic.jpg" class="card-img-top" alt="Illustration : Fibre optique">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Câblage</span>
+                <h2 class="h4">Fibre optique</h2>
+                <p>Transporte les données sous forme lumineuse avec un très haut débit et peu de pertes.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Monomode ou multimode</li><li>Immunité électromagnétique</li><li>Connecteurs LC/SC</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+         
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-warning status-badge">Maintenance</span>
+              <img src="../images/onduleur.jpg" class="card-img-top" alt="Illustration : Onduleur">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Énergie</span>
+                <h2 class="h4">Onduleur (UPS)</h2>
+                <p>Maintient temporairement l'alimentation et protège contre les variations électriques.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Autonomie sur batterie</li><li>Régulation de tension</li><li>Arrêt automatique supervisé</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/NAS.jpg" class="card-img-top" alt="Illustration : NAS">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Stockage</span>
+                <h2 class="h4">NAS</h2>
+                <p>Équipement de stockage accessible sur le réseau pour le partage et la sauvegarde.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>RAID 5</li><li>Protocoles SMB/NFS</li><li>Snapshots et réplication</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge text-bg-success status-badge">Actif</span>
+              <img src="../images/camera.jpg" class="card-img-top" alt="Illustration : Caméra IP">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3">Vidéosurveillance</span>
+                <h2 class="h4">Caméra IP</h2>
+                <p>Capture et transmet un flux vidéo via le réseau informatique.</p>
+                <details class="card-details mt-3">
+                  <summary class="btn btn-outline-primary btn-sm">Voir les détails</summary>
+                  <ul class="spec-list mt-3 mb-0"><li>Résolution 4 MP</li><li>Alimentation PoE</li><li>Vision nocturne et ONVIF</li></ul>
+                </details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+  <div id="site-footer"></div>
+  <script defer src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="../js/script.js"></script>
+</body>
+</html>

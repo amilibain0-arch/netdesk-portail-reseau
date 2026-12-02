@@ -1,0 +1,78 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5f5f5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#bg1)"/>
+  
+  <!-- Serveurs en rack -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="120" width="140" height="280" fill="#2a2a2a" rx="10"/>
+    <rect x="70" y="135" width="120" height="50" fill="#1a1a1a" rx="5"/>
+    <circle cx="85" cy="155" r="3" fill="#20C997"/>
+    <circle cx="100" cy="155" r="3" fill="#20C997"/>
+    <circle cx="115" cy="155" r="3" fill="#FF6B5B"/>
+    <circle cx="130" cy="155" r="3" fill="#FDB833"/>
+    
+    <rect x="70" y="200" width="120" height="50" fill="#1a1a1a" rx="5"/>
+    <circle cx="85" cy="220" r="3" fill="#20C997"/>
+    <circle cx="100" cy="220" r="3" fill="#20C997"/>
+    <circle cx="115" cy="220" r="3" fill="#FF6B5B"/>
+    <circle cx="130" cy="220" r="3" fill="#FDB833"/>
+    
+    <rect x="70" y="265" width="120" height="50" fill="#1a1a1a" rx="5"/>
+    <circle cx="85" cy="285" r="3" fill="#20C997"/>
+    <circle cx="100" cy="285" r="3" fill="#20C997"/>
+    <circle cx="115" cy="285" r="3" fill="#FF6B5B"/>
+    <circle cx="130" cy="285" r="3" fill="#FDB833"/>
+    
+    <line x1="75" y1="325" x2="185" y2="325" stroke="#FA8072" stroke-width="1" opacity="0.5"/>
+  </g>
+  
+  <!-- Routeur central -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="200" width="120" height="120" fill="#FA8072" rx="8"/>
+    <rect x="350" y="210" width="100" height="100" fill="#FFA07A" rx="5"/>
+    <rect x="360" y="220" width="80" height="80" fill="#FA8072" rx="3"/>
+    <circle cx="380" cy="245" r="4" fill="#20C997" opacity="0.8"/>
+    <circle cx="400" cy="245" r="4" fill="#20C997" opacity="0.8"/>
+    <circle cx="420" cy="245" r="4" fill="#20C997" opacity="0.8"/>
+    <text x="400" y="290" font-size="12" font-weight="bold" fill="#FFF" text-anchor="middle" opacity="0.7">ROUTER</text>
+  </g>
+  
+  <!-- Postes clients -->
+  <g filter="url(#shadow)">
+    <rect x="550" y="140" width="160" height="100" fill="#2a2a2a" rx="8"/>
+    <rect x="560" y="150" width="140" height="60" fill="#1a1a1a" rx="4"/>
+    <circle cx="570" cy="160" r="3" fill="#20C997"/>
+    <circle cx="585" cy="160" r="3" fill="#20C997"/>
+    <circle cx="600" cy="160" r="3" fill="#FDB833"/>
+    <line x1="560" y1="220" x2="700" y2="220" stroke="#FA8072" stroke-width="2" opacity="0.6"/>
+  </g>
+  
+  <!-- Stockage NAS -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="440" width="120" height="100" fill="#FA8072" rx="8"/>
+    <rect x="90" y="455" width="100" height="20" fill="#FFF" opacity="0.2" rx="3"/>
+    <rect x="90" y="480" width="100" height="20" fill="#FFF" opacity="0.2" rx="3"/>
+    <circle cx="105" cy="510" r="3" fill="#20C997"/>
+    <circle cx="125" cy="510" r="3" fill="#20C997"/>
+  </g>
+  
+  <!-- Connexions réseau -->
+  <line x1="200" y1="180" x2="340" y2="240" stroke="#FA8072" stroke-width="2.5" opacity="0.6" stroke-dasharray="5,5"/>
+  <line x1="460" y1="260" x2="550" y2="190" stroke="#FA8072" stroke-width="2.5" opacity="0.6" stroke-dasharray="5,5"/>
+  <line x1="140" y1="400" x2="400" y2="320" stroke="#FA8072" stroke-width="2.5" opacity="0.6" stroke-dasharray="5,5"/>
+  
+  <!-- Indicateurs -->
+  <g opacity="0.7">
+    <line x1="250" y1="500" x2="350" y2="500" stroke="#FA8072" stroke-width="2"/>
+    <line x1="250" y1="510" x2="320" y2="510" stroke="#FA8072" stroke-width="2" opacity="0.5"/>
+  </g>
+</svg>

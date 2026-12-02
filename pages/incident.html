@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portail de gestion et supervision réseau">
+  <title>Signaler un incident | NetworkPortal</title>
+  <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="incident" data-root="../">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+
+    <section class="page-hero compact-hero">
+      <div class="container">
+        <nav aria-label="Fil d’Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Accueil</a></li><li class="breadcrumb-item active" aria-current="page">Incident</li></ol></nav>
+        <p class="section-kicker">Assistance utilisateurs</p><h1 class="display-5 fw-bold">Signaler un incident</h1><p class="lead">Décrivez précisément le problème afin de faciliter son diagnostic et sa résolution.</p>
+      </div>
+    </section>
+    <section class="section-padding pt-4">
+      <div class="container">
+        <div id="incidentAlert" class="alert alert-success alert-dismissible fade d-none" role="alert"><strong>Incident enregistré.</strong> Votre demande a été sauvegardée dans le navigateur.<button type="button" class="btn-close" aria-label="Fermer"></button></div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <article class="card form-card"><div class="card-body p-4 p-lg-5"><h2 class="h3 mb-4">Informations de l’incident</h2>
+              <form id="incidentForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6"><label for="lastName" class="form-label">Nom <span aria-hidden="true">*</span></label><input type="text" class="form-control" id="lastName" required minlength="2"><div class="invalid-feedback">Saisissez votre nom.</div></div>
+                  <div class="col-md-6"><label for="firstName" class="form-label">Prénom <span aria-hidden="true">*</span></label><input type="text" class="form-control" id="firstName" required minlength="2"><div class="invalid-feedback">Saisissez votre prénom.</div></div>
+                  <div class="col-12"><label for="email" class="form-label">Adresse e-mail <span aria-hidden="true">*</span></label><input type="email" class="form-control" id="email" placeholder="nom@entreprise.com" required><div class="invalid-feedback">Indiquez une adresse e-mail valide.</div></div>
+                  <div class="col-md-6"><label for="service" class="form-label">Service <span aria-hidden="true">*</span></label><select class="form-select" id="service" required><option value="" selected disabled>Choisir…</option><option>Administration</option><option>Commercial</option><option>Comptabilité</option><option>Direction</option><option>Informatique</option><option>Ressources humaines</option></select><div class="invalid-feedback">Sélectionnez un service.</div></div>
+                  <div class="col-md-6"><label for="incidentType" class="form-label">Type d’incident <span aria-hidden="true">*</span></label><select class="form-select" id="incidentType" required><option value="" selected disabled>Choisir…</option><option>Connexion Internet</option><option>Wi-Fi</option><option>Accès serveur</option><option>Messagerie</option><option>VPN</option><option>Matériel réseau</option><option>Autre</option></select><div class="invalid-feedback">Sélectionnez le type d’incident.</div></div>
+                  <div class="col-md-6"><label for="priority" class="form-label">Priorité <span aria-hidden="true">*</span></label><select class="form-select" id="priority" required><option value="" selected disabled>Choisir…</option><option value="Faible">Faible</option><option value="Moyenne">Moyenne</option><option value="Élevée">Élevée</option><option value="Critique">Critique</option></select><div class="invalid-feedback">Sélectionnez une priorité.</div></div>
+                  <div class="col-md-6"><label for="incidentDate" class="form-label">Date <span aria-hidden="true">*</span></label><input type="date" class="form-control" id="incidentDate" required><div class="invalid-feedback">Indiquez la date de l’incident.</div></div>
+                  <div class="col-12"><label for="description" class="form-label">Description <span aria-hidden="true">*</span></label><textarea class="form-control" id="description" rows="5" required minlength="20" maxlength="600" aria-describedby="descriptionHelp"></textarea><div id="descriptionHelp" class="form-text"><span id="descriptionCount">0</span>/600 caractères — minimum 20.</div><div class="invalid-feedback">Décrivez le problème avec au moins 20 caractères.</div></div>
+                  <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit">Enregistrer l’incident</button><button class="btn btn-outline-secondary" type="reset">Effacer</button></div>
+                </div>
+              </form>
+            </div></article>
+          </div>
+          <div class="col-lg-5">
+            <aside class="support-panel"><h2 class="h4">Avant de signaler</h2><ol class="support-steps"><li>Vérifiez les câbles et l’alimentation.</li><li>Redémarrez uniquement l’équipement autorisé.</li><li>Notez le message d’erreur exact.</li><li>Précisez l’heure et les utilisateurs touchés.</li></ol><div class="alert alert-danger mb-0"><strong>Priorité critique :</strong> choisissez-la uniquement en cas d’interruption générale ou de risque de sécurité.</div></aside>
+          </div>
+        </div>
+
+        <section class="mt-5" aria-labelledby="savedIncidentsTitle">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><div><h2 class="h3 mb-1" id="savedIncidentsTitle">Incidents enregistrés</h2><p class="text-body-secondary mb-0">Données conservées avec localStorage sur cet appareil.</p></div><button class="btn btn-outline-danger btn-sm" id="clearIncidents" type="button">Tout supprimer</button></div>
+          <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Référence</th><th>Demandeur</th><th>Incident</th><th>Priorité</th><th>Statut</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="incidentTableBody"></tbody></table></div></div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script defer src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="../js/script.js"></script>
+  <script defer src="../js/incident.js"></script>
+</body>
+</html>

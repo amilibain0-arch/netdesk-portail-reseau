@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portail de gestion et supervision réseau">
+  <title>Services réseau | NetworkPortal</title>
+  <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="services" data-root="../">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Fil d’Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Accueil</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav>
+        <p class="section-kicker">Fonctions essentielles</p>
+        <h1 class="display-5 fw-bold">Services réseau</h1>
+        <p class="lead col-lg-8">Les protocoles et services qui permettent aux utilisateurs, serveurs et applications de communiquer efficacement.</p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">DHCP</span><span class="badge text-bg-success">UDP 67/68</span></div><h2 class="h5 mt-4">Dynamic Host Configuration Protocol</h2><p>Attribue automatiquement une adresse IP, un masque, une passerelle et des serveurs DNS aux clients.</p><div class="protocol-flow">Client → Demande → Bail IP</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">DNS</span><span class="badge text-bg-primary">53</span></div><h2 class="h5 mt-4">Domain Name System</h2><p>Traduit les noms lisibles, comme intranet.local, en adresses IP utilisées par les machines.</p><div class="protocol-flow">Nom → Résolution → Adresse IP</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">FTP</span><span class="badge text-bg-warning">20/21</span></div><h2 class="h5 mt-4">File Transfer Protocol</h2><p>Transfère des fichiers entre un client et un serveur. Pour les données sensibles, SFTP est préférable.</p><div class="protocol-flow">Client ↔ Fichiers ↔ Serveur</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">WEB</span><span class="badge text-bg-danger">80/443</span></div><h2 class="h5 mt-4">HTTP / HTTPS</h2><p>Permet l’accès aux sites et applications web. HTTPS chiffre les échanges à l’aide de TLS.</p><div class="protocol-flow">Navigateur ↔ Requête ↔ Serveur</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">SSH</span><span class="badge text-bg-dark">TCP 22</span></div><h2 class="h5 mt-4">Secure Shell</h2><p>Fournit une administration distante chiffrée des serveurs, routeurs et autres équipements.</p><div class="protocol-flow">Admin → Tunnel chiffré → Hôte</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">VPN</span><span class="badge text-bg-info">Chiffré</span></div><h2 class="h5 mt-4">Virtual Private Network</h2><p>Crée un tunnel sécurisé entre un utilisateur distant ou un autre site et le réseau interne.</p><div class="protocol-flow">Site distant ⇄ Tunnel ⇄ LAN</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">MAIL</span><span class="badge text-bg-secondary">SMTP/IMAP</span></div><h2 class="h5 mt-4">Messagerie électronique</h2><p>SMTP envoie les messages ; IMAP ou POP3 permet aux utilisateurs de les consulter.</p><div class="protocol-flow">Expéditeur → Serveur → Destinataire</div></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card protocol-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="protocol-code">SMB</span><span class="badge text-bg-success">TCP 445</span></div><h2 class="h5 mt-4">Partage de fichiers</h2><p>Centralise les documents et applique des permissions d’accès par utilisateur ou groupe.</p><div class="protocol-flow">Utilisateur ↔ Dossier partagé ↔ NAS</div></div></article></div>
+        </div>
+      </div>
+    </section>
+    <section class="section-padding bg-body-tertiary">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5"><p class="section-kicker">Bonne pratique</p><h2 class="fw-bold">Sécuriser chaque service</h2><p>Un service réseau doit être maintenu, journalisé, surveillé et limité aux utilisateurs autorisés.</p></div>
+          <div class="col-lg-7">
+            <div class="checklist-card">
+              <div>✓ Utiliser des protocoles chiffrés</div><div>✓ Appliquer le principe du moindre privilège</div><div>✓ Installer régulièrement les mises à jour</div><div>✓ Surveiller les journaux et les performances</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script defer src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="../js/script.js"></script>
+
+</body>
+</html>

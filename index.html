@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Adamina&family=Andada+Pro:ital,wght@0,400..840;1,400..840&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portail de gestion et supervision réseau">
+  <title>Accueil | NetworkPortal</title>
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="accueil" data-root="">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+
+    <section class="hero-section">
+      <div id="networkCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" aria-label="Présentation du portail réseau">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#networkCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositive 1"></button>
+          <button type="button" data-bs-target="#networkCarousel" data-bs-slide-to="1" aria-label="Diapositive 2"></button>
+          <button type="button" data-bs-target="#networkCarousel" data-bs-slide-to="2" aria-label="Diapositive 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="images/hero-network.svg" class="d-block w-100 hero-image" alt="Illustration d’une infrastructure réseau">
+            <div class="carousel-caption text-start glass-caption">
+              <span class="badge text-bg-primary mb-2">NetworkPortal</span>
+              <h1>Une vision claire de votre infrastructure</h1>
+              <p>Consultez les équipements, les services et les indicateurs essentiels depuis une interface unique.</p>
+              <a class="btn btn-primary" href="pages/dashboard.html">Voir le tableau de bord</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/hero-security.svg" class="d-block w-100 hero-image" alt="Illustration de la sécurité informatique">
+            <div class="carousel-caption glass-caption">
+              <h2>Des services réseau sécurisés</h2>
+              <p>Découvrez le fonctionnement du DNS, DHCP, VPN, SSH et des autres services critiques.</p>
+              <a class="btn btn-light" href="pages/services.html">Explorer les services</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/hero-monitoring.svg" class="d-block w-100 hero-image" alt="Illustration d’un centre de supervision">
+            <div class="carousel-caption text-end glass-caption">
+              <h2>Un incident ? Signalez-le rapidement</h2>
+              <p>Le formulaire guidé enregistre les demandes localement et facilite leur suivi.</p>
+              <a class="btn btn-success" href="pages/incident.html">Déclarer un incident</a>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#networkCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#networkCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Suivant</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="section-kicker">Notre entreprise</p>
+            <h2 class="display-6 fw-bold">Un service informatique orienté disponibilité</h2>
+            <p class="lead">NetworkPortal présente l’infrastructure technique de l’entreprise et centralise les informations utiles aux utilisateurs.</p>
+            <p>Notre équipe réseau assure la continuité de service, la sécurité des accès, la maintenance des équipements et l’accompagnement des collaborateurs.</p>
+            <a href="pages/apropos.html" class="btn btn-outline-primary">Découvrir le projet</a>
+          </div>
+          <div class="col-lg-6">
+            <div class="mission-panel shadow-sm">
+              <h3 class="h4 mb-4">Missions du service informatique</h3>
+              <div class="d-grid gap-3">
+                <div class="mission-item"><span class="mission-number">01</span><div><strong>Administrer</strong><p class="mb-0 text-body-secondary">Configurer et maintenir l’infrastructure.</p></div></div>
+                <div class="mission-item"><span class="mission-number">02</span><div><strong>Sécuriser</strong><p class="mb-0 text-body-secondary">Protéger les données et contrôler les accès.</p></div></div>
+                <div class="mission-item"><span class="mission-number">03</span><div><strong>Superviser</strong><p class="mb-0 text-body-secondary">Détecter les anomalies avant l’interruption.</p></div></div>
+                <div class="mission-item"><span class="mission-number">04</span><div><strong>Assister</strong><p class="mb-0 text-body-secondary">Résoudre les incidents des utilisateurs.</p></div></div>
+              </div>
+            </div> 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-body-tertiary">
+      <div class="container">
+        <div class="text-center section-heading mx-auto">
+          <p class="section-kicker">Services principaux</p>
+          <h2 class="fw-bold">Les piliers du réseau d’entreprise</h2>
+          <p class="text-body-secondary">Des services complémentaires qui garantissent connectivité, sécurité et collaboration.</p>
+        </div>
+        <div class="row g-4 mt-2">
+          <div class="col-md-6 col-lg-3"><article class="card service-card h-100"><div class="card-body"><div class="service-icon">IP</div><h3 class="h5">Adressage DHCP</h3><p>Attribution automatique des paramètres réseau aux postes clients.</p><a href="pages/services.html" class="stretched-link">En savoir plus</a></div></article></div>
+          <div class="col-md-6 col-lg-3"><article class="card service-card h-100"><div class="card-body"><div class="service-icon">DNS</div><h3 class="h5">Résolution DNS</h3><p>Conversion des noms de domaine en adresses IP exploitables.</p><a href="pages/services.html" class="stretched-link">En savoir plus</a></div></article></div>
+          <div class="col-md-6 col-lg-3"><article class="card service-card h-100"><div class="card-body"><div class="service-icon">VPN</div><h3 class="h5">Accès distant VPN</h3><p>Connexion chiffrée aux ressources internes depuis l’extérieur.</p><a href="pages/services.html" class="stretched-link">En savoir plus</a></div></article></div>
+          <div class="col-md-6 col-lg-3"><article class="card service-card h-100"><div class="card-body"><div class="service-icon">SOC</div><h3 class="h5">Supervision</h3><p>Contrôle continu de la disponibilité et des performances.</p><a href="pages/dashboard.html" class="stretched-link">Voir les indicateurs</a></div></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="cta-panel d-lg-flex align-items-center justify-content-between gap-4">
+          <div><span class="badge text-bg-warning mb-2">Assistance utilisateurs</span><h2 class="h3 mb-2">Vous rencontrez un problème réseau ?</h2><p class="mb-lg-0">Déclarez l’incident en précisant sa priorité et le service concerné.</p></div>
+          <a class="btn btn-light btn-lg flex-shrink-0" href="pages/incident.html">Ouvrir un ticket</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script defer src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/script.js"></script>
+
+</body>
+</html>

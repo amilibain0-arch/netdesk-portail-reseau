@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portail de gestion et supervision réseau">
+  <title>Catalogue | NetworkPortal</title>
+  <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="catalogue" data-root="../">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+
+    <section class="page-hero compact-hero">
+      <div class="container">
+        <nav aria-label="Fil d’Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Accueil</a></li><li class="breadcrumb-item active" aria-current="page">Catalogue</li></ol></nav>
+        <p class="section-kicker">Recherche dynamique</p><h1 class="display-5 fw-bold">Catalogue des équipements</h1><p class="lead">Recherchez et filtrez l’inventaire à partir d’un tableau d’objets JavaScript.</p>
+      </div>
+    </section>
+    <section class="section-padding pt-4">
+      <div class="container">
+        <div class="filter-panel shadow-sm mb-4">
+          <form class="row g-3" id="catalogueFilters" role="search">
+            <div class="col-lg-5"><label for="searchEquipment" class="form-label">Nom ou caractéristique</label><input type="search" class="form-control" id="searchEquipment" placeholder="Ex. routeur, fibre, Wi-Fi…"></div>
+            <div class="col-md-6 col-lg-3"><label for="categoryFilter" class="form-label">Catégorie</label><select class="form-select" id="categoryFilter"><option value="">Toutes les catégories</option></select></div>
+            <div class="col-md-6 col-lg-2"><label for="statusFilter" class="form-label">Statut</label><select class="form-select" id="statusFilter"><option value="">Tous</option><option value="Actif">Actif</option><option value="Maintenance">Maintenance</option></select></div>
+            <div class="col-lg-2 d-flex align-items-end"><button type="reset" class="btn btn-outline-secondary w-100" id="resetFilters">Réinitialiser</button></div>
+          </form>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3"><p class="mb-0" id="catalogueResultText" aria-live="polite"></p><span class="badge text-bg-secondary">Filtres multicritères</span></div>
+        <template id="catalogueCardTemplate">
+          <div class="col-md-6 col-xl-4">
+            <article class="card equipment-card h-100 position-relative">
+              <span class="badge status-badge"></span>
+              <img src="" class="card-img-top" alt="">
+              <div class="card-body p-4">
+                <span class="badge text-bg-primary align-self-start mb-3 category-badge"></span>
+                <h2 class="h5 card-title"></h2>
+                <p class="text-body-secondary card-description"></p>
+                <button type="button" class="btn btn-primary mt-auto" data-catalogue-id="" data-bs-toggle="modal" data-bs-target="#catalogueModal">Consulter la fiche</button>
+              </div>
+            </article>
+          </div>
+        </template>
+        <div class="row g-4" id="catalogueGrid"></div>
+        <nav class="mt-5" aria-label="Pagination du catalogue"><ul class="pagination justify-content-center" id="cataloguePagination"></ul></nav>
+      </div>
+    </section>
+    <div class="modal fade" id="catalogueModal" tabindex="-1" aria-labelledby="catalogueModalLabel" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="catalogueModalLabel">Fiche équipement</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button></div><div class="modal-body" id="catalogueModalBody"></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button><a href="incident.html" class="btn btn-primary">Signaler un incident</a></div></div></div></div>
+  </main>
+  <div id="site-footer"></div>
+  <script defer src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="../js/script.js"></script>
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/catalogue.js"></script>
+</body>
+</html>
