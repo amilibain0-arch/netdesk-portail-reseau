@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-  const STORAGE_KEY = 'networkportal-incidents';
+  const STORAGE_KEY = (window.NETDESK && window.NETDESK.storageKeys.incidents) || 'netdesk-incidents';
   const form = document.getElementById('incidentForm');
   const tableBody = document.getElementById('incidentTableBody');
   const description = document.getElementById('description');
@@ -11,6 +11,17 @@
   const clearButton = document.getElementById('clearIncidents');
 
   if (!form || !tableBody) return;
+
+  // Neutralise les caractères spéciaux HTML : un texte saisi par l'utilisateur
+  // s'affiche tel quel au lieu d'être exécuté comme du code (protection contre l'injection XSS).
+  function escapeHTML(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function getIncidents() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
@@ -41,15 +52,19 @@
       return;
     }
 
-    tableBody.innerHTML = incidents.slice().reverse().map(item => `
+    tableBody.innerHTML = incidents.slice().reverse().map(item => {
+      const id = escapeHTML(item.id);
+      const shortDescription = escapeHTML(item.description.slice(0, 55)) + (item.description.length > 55 ? '…' : '');
+      return `
       <tr>
-        <td><strong>${item.id}</strong><br><small class="text-body-secondary">${item.date}</small></td>
-        <td>${item.firstName} ${item.lastName}<br><small class="text-body-secondary">${item.service}</small></td>
-        <td>${item.type}<br><small class="text-body-secondary">${item.description.slice(0, 55)}${item.description.length > 55 ? '…' : ''}</small></td>
-        <td><span class="badge ${priorityClass(item.priority)}">${item.priority}</span></td>
-        <td><span class="badge ${item.status === 'Résolu' ? 'text-bg-success' : 'text-bg-primary'}">${item.status}</span></td>
-        <td><div class="btn-group btn-group-sm" role="group" aria-label="Actions pour ${item.id}"><button class="btn btn-outline-success" type="button" data-action="toggle" data-id="${item.id}">${item.status === 'Résolu' ? 'Rouvrir' : 'Résoudre'}</button><button class="btn btn-outline-danger" type="button" data-action="delete" data-id="${item.id}">Supprimer</button></div></td>
-      </tr>`).join('');
+        <td><strong>${id}</strong><br><small class="text-body-secondary">${escapeHTML(item.date)}</small></td>
+        <td>${escapeHTML(item.firstName)} ${escapeHTML(item.lastName)}<br><small class="text-body-secondary">${escapeHTML(item.service)}</small></td>
+        <td>${escapeHTML(item.type)}<br><small class="text-body-secondary">${shortDescription}</small></td>
+        <td><span class="badge ${priorityClass(item.priority)}">${escapeHTML(item.priority)}</span></td>
+        <td><span class="badge ${item.status === 'Résolu' ? 'text-bg-success' : 'text-bg-primary'}">${escapeHTML(item.status)}</span></td>
+        <td><div class="btn-group btn-group-sm" role="group" aria-label="Actions pour ${id}"><button class="btn btn-outline-success" type="button" data-action="toggle" data-id="${id}">${item.status === 'Résolu' ? 'Rouvrir' : 'Résoudre'}</button><button class="btn btn-outline-danger" type="button" data-action="delete" data-id="${id}">Supprimer</button></div></td>
+      </tr>`;
+    }).join('');
   }
 
   function showSuccess() {

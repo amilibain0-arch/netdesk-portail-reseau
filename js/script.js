@@ -1,6 +1,15 @@
 'use strict';
 
+// Configuration centrale du projet.
+// Pour renommer le site ou changer les clés de stockage, il suffit de modifier ce bloc.
+window.NETDESK = Object.freeze({
+  name: 'NetDesk',
+  initials: 'ND',
+  storageKeys: Object.freeze({ theme: 'netdesk-theme', incidents: 'netdesk-incidents' })
+});
+
 (() => {
+  const { name: appName, initials, storageKeys } = window.NETDESK;
   const body = document.body;
   const root = body.dataset.root || '';
   const currentPage = body.dataset.page || 'accueil';
@@ -34,7 +43,7 @@
     header.innerHTML = `
       <nav class="navbar navbar-expand-xl site-navbar sticky-top" aria-label="Navigation principale">
         <div class="container">
-          <a class="navbar-brand" href="${resolveLink('index.html')}"><span class="brand-mark">NP</span><span>NetworkPortal</span></a>
+          <a class="navbar-brand" href="${resolveLink('index.html')}"><span class="brand-mark">${initials}</span><span>${appName}</span></a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Afficher la navigation"><span class="navbar-toggler-icon"></span></button>
           <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">${links}</ul>
@@ -51,12 +60,12 @@
       <footer class="site-footer">
         <div class="container">
           <div class="row g-4">
-            <div class="col-lg-5"><a class="navbar-brand text-white mb-3" href="${resolveLink('index.html')}"><span class="brand-mark">NP</span><span>NetworkPortal</span></a><p>Portail de présentation, de gestion visuelle et de supervision d’une infrastructure réseau d’entreprise.</p><p class="mb-0">Date et heure : <strong id="footerDateTime">--</strong></p></div>
+            <div class="col-lg-5"><a class="navbar-brand text-white mb-3" href="${resolveLink('index.html')}"><span class="brand-mark">${initials}</span><span>${appName}</span></a><p>Portail de présentation, de gestion visuelle et de supervision d’une infrastructure réseau d’entreprise.</p><p class="mb-0">Date et heure : <strong id="footerDateTime">--</strong></p></div>
             <div class="col-6 col-lg-2"><h2 class="footer-title">Explorer</h2><ul class="footer-links"><li><a href="${resolveLink('pages/equipements.html')}">Équipements</a></li><li><a href="${resolveLink('pages/services.html')}">Services</a></li><li><a href="${resolveLink('pages/catalogue.html')}">Catalogue</a></li></ul></div>
             <div class="col-6 col-lg-2"><h2 class="footer-title">Assistance</h2><ul class="footer-links"><li><a href="${resolveLink('pages/incident.html')}">Signaler un incident</a></li><li><a href="${resolveLink('pages/faq.html')}">FAQ</a></li><li><a href="${resolveLink('pages/dashboard.html')}">État du réseau</a></li></ul></div>
             <div class="col-lg-3"><h2 class="footer-title">Disponibilité</h2><p><span class="badge text-bg-success">Services opérationnels</span></p><p class="small mb-0">Assistance : lundi–vendredi, 8 h–18 h<br>Urgences critiques : 24 h/24</p></div>
           </div>
-          <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2"><span>© <span id="currentYear"></span> NetworkPortal</span><span>HTML5 · CSS3 · Bootstrap 5 local · JavaScript natif</span></div>
+          <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2"><span>© <span id="currentYear"></span> ${appName}</span><span>HTML5 · CSS3 · Bootstrap 5 local · JavaScript natif</span></div>
         </div>
       </footer>
       <button class="back-to-top" id="backToTop" type="button" aria-label="Retour en haut">↑</button>`;
@@ -66,7 +75,7 @@
     const button = document.getElementById('themeToggle');
     if (!button) return;
 
-    const saved = localStorage.getItem('networkportal-theme');
+    const saved = localStorage.getItem(storageKeys.theme);
     const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     let theme = saved || (systemDark ? 'dark' : 'light');
 
@@ -75,7 +84,7 @@
       document.documentElement.setAttribute('data-bs-theme', value);
       button.textContent = value === 'dark' ? '☀' : '☾';
       button.setAttribute('aria-label', value === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre');
-      localStorage.setItem('networkportal-theme', value);
+      localStorage.setItem(storageKeys.theme, value);
     };
 
     apply(theme);

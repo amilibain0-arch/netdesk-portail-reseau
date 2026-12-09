@@ -5,8 +5,20 @@
   const clock = document.getElementById('digitalClock');
   const table = document.getElementById('dashboardIncidentTable');
 
+  const STORAGE_KEY = (window.NETDESK && window.NETDESK.storageKeys.incidents) || 'netdesk-incidents';
+
+  // Neutralise les caractères spéciaux HTML avant affichage (protection contre l'injection XSS).
+  function escapeHTML(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function readIncidents() {
-    try { return JSON.parse(localStorage.getItem('networkportal-incidents')) || []; }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
     catch (error) { console.warn('Données incidents invalides', error); return []; }
   }
 
@@ -43,7 +55,7 @@
     table.innerHTML = data.map(item => {
       const priorityClass = item.priority === 'Critique' ? 'text-bg-danger' : item.priority === 'Élevée' ? 'text-bg-warning' : item.priority === 'Moyenne' ? 'text-bg-info' : 'text-bg-secondary';
       const statusClass = item.status === 'Résolu' ? 'text-bg-success' : 'text-bg-primary';
-      return `<tr><td><strong>${item.id}</strong></td><td>${item.service}</td><td><span class="badge ${priorityClass}">${item.priority}</span></td><td><span class="badge ${statusClass}">${item.status}</span></td></tr>`;
+      return `<tr><td><strong>${escapeHTML(item.id)}</strong></td><td>${escapeHTML(item.service)}</td><td><span class="badge ${priorityClass}">${escapeHTML(item.priority)}</span></td><td><span class="badge ${statusClass}">${escapeHTML(item.status)}</span></td></tr>`;
     }).join('');
   }
 
